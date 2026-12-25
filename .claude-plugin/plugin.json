@@ -1,0 +1,12 @@
+{
+  "name": "session-handoff-skills",
+  "description": "One skill for session handoff discipline: write HANDOFF.md at session end, read it at session start",
+  "author": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "homepage": "https://github.com/HermeticOrmus/session-handoff-skills",
+  "repository": "https://github.com/HermeticOrmus/session-handoff-skills",
+  "license": "MIT",
+  "keywords": ["handoff", "pickup", "session", "context", "skills"]
+}

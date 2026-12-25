@@ -1,0 +1,15 @@
+{
+  "name": "session-handoff-skills",
+  "description": "One skill for session handoff discipline with Claude Code",
+  "owner": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "plugins": [
+    {
+      "name": "session-handoff-skills",
+      "source": "./",
+      "description": "One skill for session handoff discipline: write HANDOFF.md at session end, read it at session start"
+    }
+  ]
+}

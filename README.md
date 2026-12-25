@@ -19,6 +19,8 @@
 
 > **A single `CLAUDE.md` for session handoff discipline. Capture state at session end. Restore context at session start.**
 
+Install it with one line: see [Install](#install).
+
 ## The pattern
 
 ```
@@ -64,11 +66,51 @@ Use the tools or use the discipline manually — both work.
 
 ## Install
 
+One line, from a terminal, with Claude Code:
+
+```bash
+claude plugin install session-handoff-skills --marketplace HermeticOrmus/session-handoff-skills
+```
+
+This adds the repo as a plugin marketplace and installs its one plugin. Tested on Claude Code 2.1.358. Check what it loaded:
+
+```bash
+claude plugin details session-handoff-skills
+```
+
+The component inventory reads `Skills (1)  session-handoff`. In a session the skill is `/session-handoff-skills:session-handoff`.
+
+If your Claude Code has no `--marketplace` option on `plugin install`, use two steps:
+
+```bash
+claude plugin marketplace add HermeticOrmus/session-handoff-skills
+claude plugin install session-handoff-skills@session-handoff-skills
+```
+
+With the [`skills` CLI](https://skills.sh/docs) of the open agent skills ecosystem, list the skill, then install it into the current project:
+
+```bash
+npx skills add HermeticOrmus/session-handoff-skills --list
+npx skills add HermeticOrmus/session-handoff-skills --skill session-handoff --agent claude-code --yes
+```
+
+### Manual fallback
+
+Copy the `CLAUDE.md` into your project:
+
 ```bash
 curl -o CLAUDE.md https://raw.githubusercontent.com/HermeticOrmus/session-handoff-skills/main/CLAUDE.md
 ```
 
-Or as a [Claude Code skill](skills/session-handoff/) or [Cursor rule](.cursor/rules/session-handoff.mdc).
+Or copy the [Claude Code skill](skills/session-handoff/) by hand:
+
+```bash
+git clone https://github.com/HermeticOrmus/session-handoff-skills
+mkdir -p ~/.claude/skills
+cp -r session-handoff-skills/skills/session-handoff ~/.claude/skills/
+```
+
+Or use the [Cursor rule](.cursor/rules/session-handoff.mdc).
 
 ## When to handoff
 
